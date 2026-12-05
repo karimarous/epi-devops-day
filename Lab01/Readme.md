@@ -14,6 +14,20 @@ cd epi-devops-day
 1. Sign in to GitHub and select **New repository**.
 2. Set **Repository name** to `epi-devops-day-project` and choose `private` visibility.
 3. Turn on **Add README**, then select **Create repository**. [GitHub repository quickstart](https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories)
+## 3. Connect to Github
+
+1. Run the following command
+
+```bash
+gh auth login
+```
+
+2. Choose `Github.com` and press `Enter`
+3. Choose `HTTPS` and press `Enter`
+4. In `Authenticate Git with your GitHub credentials? (Y/n) type` type `Y` and press `Enter`
+5. Choose `Login with a web browser` and press `Enter`
+6. Copy the code and press `Enter` 
+7. Copy the code in the `Chrome tab` that will pop-up
 
 ## 3. Clone the app and your new repository
 
@@ -21,7 +35,7 @@ Run these commands from the workshop folder you created in Step 1. Replace `YOUR
 
 ```bash
 git clone https://github.com/karimarous/epi-devops-day-app.git
-git clone https://github.com/YOUR-GITHUB-USERNAME/epi-devops-day-project.git
+git clone https://github.com/your-github-username/epi-devops-day-project.git
 ```
 
 For example, this how I will clone the repo that I have created

@@ -37,5 +37,7 @@ docker compose down
 ## 4. Push the code Github repo
 
 ```bash
+git add .
 git commit -m "add Dockerfile and docker-compose.yaml"
+git push origin main
 ```
