@@ -26,7 +26,7 @@ docker compose ps
 ```
 
 The `web` service should be `Up`.
-Open `http://127.0.0.1:8080/` to verify that the Nova homepage renders. If the request fails, check the service logs with `docker compose logs web`. 
+Open `http://localhost:8080/` to verify that the Nova homepage renders. If the request fails, check the service logs with `docker compose logs web`. 
 
 ## 3. Stop the deployment
 
