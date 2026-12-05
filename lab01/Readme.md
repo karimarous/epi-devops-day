@@ -67,3 +67,4 @@ npm run dev
 ```
 
 Open the local URL printed by Astro, usually `http://localhost:4321`. Keep the terminal open while using the app and press `Ctrl+C` to stop the server.
+
