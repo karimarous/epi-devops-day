@@ -29,7 +29,7 @@ gh auth login
 6. Copy the code and press `Enter` 
 7. Copy the code in the `Chrome tab` that will pop-up
 
-## 3. Clone the app and your new repository
+## 4. Clone the app and your new repository
 
 Run these commands from the workshop folder you created in Step 1. Replace `YOUR-GITHUB-USERNAME` with your GitHub username.
 
@@ -51,7 +51,7 @@ epi-devops-day/                  (workshop folder)
 └── epi-devops-day-project/       (your personal GitHub clone)
 ```
 
-## 4. Copy the app files and push to GitHub
+## 5. Copy the app files and push to GitHub
 
 Run these commands from the folder containing both clones, before installing dependencies. `find` selects the files and folders at the top level of the app clone, including hidden files such as `.gitignore`. `cp -R` copies them into `epi-devops-day-project`, skipping the app's `.git` folder. The app's `README.md` replaces the starter README, which remains in the initial commit.
 
@@ -72,7 +72,7 @@ git push
 
 Refresh your GitHub repository and check that `package.json`, `src/`, and the app's `README.md` appear at the root.
 
-## 5. Run the application locally
+## 6. Run the application locally
 
 From your `epi-devops-day-project` clone, install the app's dependencies and start the development server.
 
