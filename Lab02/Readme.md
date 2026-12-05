@@ -34,12 +34,24 @@ dist
 ```
 
 ## 3. Build the image
+1. Log into Dockerhub from CLI
+
+```bash
+docker login
+```
+
+Copy the provided code and press `Enter` 
+
+2. Build the image
 
 ```bash
 docker build -t docker-user-name/epi-devops-day-app:v1 .
 ```
 
-The final `.` uses the current directory as the build context. The build downloads npm dependencies and may also fetch fonts.
+3. Push the image to Dockerhub
+```bash
+docker build -t docker-user-name/epi-devops-day-app:v1 .
+```
 
 ## 4. Run and test the image
 
