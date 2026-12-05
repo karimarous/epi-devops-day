@@ -58,14 +58,15 @@ Run these commands from the folder containing both clones, before installing dep
 ```bash
 find epi-devops-day-app -mindepth 1 -maxdepth 1 ! -name .git -exec cp -R {} epi-devops-day-project/ \;
 cd epi-devops-day-project
-git status --short
+code .
+
 ```
 
 Review the listed changes, then commit and push them to your repository.
 
 ```bash
-git add --all
-git commit -m "Add workshop application"
+git add .
+git commit -m "Add workshop app"
 git push
 ```
 
