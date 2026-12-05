@@ -12,7 +12,7 @@ services:
     image: karimarous/epi-devops-day-app:v1
     pull_policy: always
     ports:
-      - "127.0.0.1:8080:80"
+      - "8080:80"
 ```
 
 Compose uses the local Session 02 image. If the image is missing on this machine, build it from the app folder with `docker build -t karimarous/epi-devops-day-app:v1 .`.
