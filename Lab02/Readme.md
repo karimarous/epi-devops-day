@@ -1,8 +1,10 @@
 # Lab 02 — Build and test a Docker image
 
-Start Docker Desktop in Linux container mode. In your terminal, open the cloned `epi-devops-day-app` folder that contains `package.json` and `package-lock.json`. Run the Docker commands below from that folder.
+## 1. Start Docker Desktop
+Start Docker Desktop in Linux container mode.
+In VS Code `Terminal` ensure that you're in `epi-devops-day-project` folder. Run the Docker commands below from that folder.
 
-## 1. Create the Dockerfile
+## 2. Create the Dockerfile
 
 Create a file named `Dockerfile` beside `package.json`. The first stage uses Node.js to build the static Astro site. The second stage copies the generated `dist/` files into Nginx, which serves the site on port 80.
 
@@ -33,7 +35,7 @@ dist
 !.env.example
 ```
 
-## 2. Build the image
+## 3. Build the image
 
 ```bash
 docker build -t karimarous/epi-devops-day-app:v1 .
@@ -41,7 +43,7 @@ docker build -t karimarous/epi-devops-day-app:v1 .
 
 The final `.` uses the current directory as the build context. The build downloads npm dependencies and may also fetch fonts.
 
-## 3. Run and test the image
+## 4. Run and test the image
 
 ```bash
 docker run --rm -d --name epi-devops-day-app-local -p 127.0.0.1:8080:80 karimarous/epi-devops-day-app:v1
