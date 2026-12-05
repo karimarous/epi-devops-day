@@ -49,6 +49,7 @@ docker run --rm -d --name epi-devops-day-app-local -p 8080:80 karimarous/epi-dev
 
 Open `http://localhost:8080/` and confirm that the Nova homepage loads with its styles and images. If the first request reports a connection error, retry after a few seconds. If it still fails, inspect the container with `docker ps -a` and `docker logs epi-devops-day-app-local` while the container exists.
 
+## 5. Stop the container
 Stop the container when you finish. Docker removes it automatically because it was started with `--rm`.
 
 ```bash
