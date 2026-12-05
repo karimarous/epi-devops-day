@@ -1,8 +1,8 @@
 # Lab 03 — Deploy with Docker Compose
 
-Open the cloned `epi-devops-day-app` folder that contains the Dockerfile from [Lab 02](../Lab02/Readme.md). Use the `karimarous/epi-devops-day-app:v1` image built in that Lab. If the Lab 02 container is still running, stop it with `docker stop epi-devops-day-app-local` to free port 8080.
+Use the `docker-user-name/epi-devops-day-app:v1` image built in that Lab.
 
-## 1. Create the Compose file
+## 1. Create the docker-Compose file
 
 Create `docker-compose.yaml` beside the Dockerfile.
 
@@ -10,6 +10,7 @@ Create `docker-compose.yaml` beside the Dockerfile.
 services:
   web:
     image: karimarous/epi-devops-day-app:v1
+    container_name: epi-devops-day-app
     pull_policy: always
     ports:
       - "8080:80"
