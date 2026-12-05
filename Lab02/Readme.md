@@ -36,7 +36,7 @@ dist
 ## 3. Build the image
 
 ```bash
-docker build -t karimarous/epi-devops-day-app:v1 .
+docker build -t docker-user-name/epi-devops-day-app:v1 .
 ```
 
 The final `.` uses the current directory as the build context. The build downloads npm dependencies and may also fetch fonts.
@@ -44,10 +44,10 @@ The final `.` uses the current directory as the build context. The build downloa
 ## 4. Run and test the image
 
 ```bash
-docker run --rm -d --name epi-devops-day-app-local -p 127.0.0.1:8080:80 karimarous/epi-devops-day-app:v1
+docker run --rm -d --name epi-devops-day-app-local -p 8080:80 karimarous/epi-devops-day-app:v1
 ```
 
-Open `http://127.0.0.1:8080/` and confirm that the Nova homepage loads with its styles and images. If the first request reports a connection error, retry after a few seconds. If it still fails, inspect the container with `docker ps -a` and `docker logs epi-devops-day-app-local` while the container exists.
+Open `http://localhost:8080/` and confirm that the Nova homepage loads with its styles and images. If the first request reports a connection error, retry after a few seconds. If it still fails, inspect the container with `docker ps -a` and `docker logs epi-devops-day-app-local` while the container exists.
 
 Stop the container when you finish. Docker removes it automatically because it was started with `--rm`.
 
