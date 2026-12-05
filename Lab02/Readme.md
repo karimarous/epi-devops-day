@@ -50,7 +50,7 @@ docker build -t docker-user-name/epi-devops-day-app:v1 .
 
 3. Push the image to Dockerhub
 ```bash
-docker build -t docker-user-name/epi-devops-day-app:v1 .
+docker push docker-user-name/epi-devops-day-app:v1 
 ```
 
 ## 4. Run and test the image
