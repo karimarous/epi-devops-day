@@ -1,4 +1,4 @@
-# Session 01 — Project setup
+# Lab 01 — Project setup
 
 ## 1. Create your workshop folder
 

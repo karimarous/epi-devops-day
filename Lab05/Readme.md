@@ -1,12 +1,12 @@
-# Session 05 — Deploy the app with GitHub Actions
+# Lab 05 — Deploy the app with GitHub Actions
 
-Use the VM from [Session 04](../session04/Readme.md), your personal GitHub repository from [Session 01](../session01/Readme.md), and `docker-compose.yaml` from [Session 03](../session03/Readme.md). A GitHub-hosted runner builds, tests, and publishes the image to Docker Hub. The VM pulls that image and starts it with Docker Compose.
+Use the VM from [Lab 04](../Lab04/Readme.md), your personal GitHub repository from [Lab 01](../Lab01/Readme.md), and `docker-compose.yaml` from [Lab 03](../Lab03/Readme.md). A GitHub-hosted runner builds, tests, and publishes the image to Docker Hub. The VM pulls that image and starts it with Docker Compose.
 
 ## 1. Set up SSH access for GitHub Actions
 
 The workflow uses a standard GitHub-hosted Ubuntu runner. Its public IP can change between runs. On the workshop VM's Azure **Networking → Network settings** page, add a temporary inbound rule allowing TCP port 22 from **Any** for the exercise. Keep SSH key authentication and leave the port 8080 rule restricted to your own IP. 
 
-Connect from your computer using the Session 04 SSH command. On the VM, print its SSH host key fingerprint so the workflow can verify the server's identity.
+Connect from your computer using the Lab 04 SSH command. On the VM, print its SSH host key fingerprint so the workflow can verify the server's identity.
 
 ```bash
 ssh-keygen -lf /etc/ssh/ssh_host_ecdsa_key.pub -E sha256
@@ -23,7 +23,7 @@ In your Docker Hub account, create a public repository named `epi-devops-day-app
 | `DOCKERHUB_TOKEN` | Your Docker Hub personal access token with Read & Write permissions. |
 
 ### Note:
-1. to get the value of `VM_SSH_FINGERPRINT`, Connect from your computer using the Session 04 SSH command. On the VM, print its SSH host key fingerprint so the workflow can verify the server's identity.
+1. to get the value of `VM_SSH_FINGERPRINT`, Connect from your computer using the Lab 04 SSH command. On the VM, print its SSH host key fingerprint so the workflow can verify the server's identity.
 
 ```bash
 ssh-keygen -lf /etc/ssh/ssh_host_ecdsa_key.pub -E sha256
@@ -120,7 +120,7 @@ git commit -m "Deploy workshop app with GitHub Actions"
 git push
 ```
 
-In GitHub, open **Actions → Build and deploy → Run workflow**. Select the default branch, enter a tag such as `v1.0.0`, and select **Run workflow** again. The same tag is used to build, test, and deploy the image. When the run passes, open `http://VM_PUBLIC_IP:8080/` from the computer you allowed in Session 04 and check that the app homepage renders.
+In GitHub, open **Actions → Build and deploy → Run workflow**. Select the default branch, enter a tag such as `v1.0.0`, and select **Run workflow** again. The same tag is used to build, test, and deploy the image. When the run passes, open `http://VM_PUBLIC_IP:8080/` from the computer you allowed in Lab 04 and check that the app homepage renders.
 
 If SSH times out, check that the VM is running and that the temporary TCP port 22 rule is active. If host verification fails, confirm that `VM_HOST` matches the VM's current public IP and that `VM_SSH_FINGERPRINT` contains only the `SHA256:…` fingerprint of the host key negotiated by the action. Drone SCP 1.8.0 prefers ECDSA over Ed25519 when the VM offers both. [Drone SCP dependencies](https://github.com/appleboy/drone-scp/blob/v1.8.0/go.mod) · [SSH host-key preference order](https://github.com/golang/crypto/blob/v0.37.0/ssh/common.go#L65-L77)
 

@@ -1,4 +1,4 @@
-# Session 04 — Create a small Linux VM
+# Lab 04 — Create a small Linux VM
 
 This walkthrough uses Azure and Ubuntu Server 24.04 LTS. Use the Azure subscription assigned for the workshop and check the estimated cost before creating the VM.
 
@@ -7,7 +7,7 @@ This walkthrough uses Azure and Ubuntu Server 24.04 LTS. Use the Azure subscript
 1. In the Azure portal, open **Virtual machines** and select **Create → Azure virtual machine**.
 2. We're going to use a resource group named `epi-devops-day` that already exist and to create a Virtal Machine named `vm-epi-devops-day`.
 3. Choose **Ubuntu Server 24.04 LTS**, x64, and a small size such as **Standard_B2s** (2 vCPUs, 4 GiB). If that size is unavailable, choose a comparable x64 size in your region. Use a Standard SSD OS disk.
-4. Choose **SSH public key** authentication and set the username to `azureuser`. Generate a key pair and save the downloaded private key as `workshop-vm.pem` in the outer `epi-devops-day` workshop folder from Session 01, alongside the two clones. Keep the key outside both Git repositories.
+4. Choose **SSH public key** authentication and set the username to `azureuser`. Generate a key pair and save the downloaded private key as `workshop-vm.pem` in the outer `epi-devops-day` workshop folder from Lab 01, alongside the two clones. Keep the key outside both Git repositories.
 5. In **Networking**, assign a public IP address. Leave public inbound ports closed during creation. Select **Review + create**, then **Create**. [Azure Linux VM quickstart](https://learn.microsoft.com/en-us/azure/virtual-machines/linux/quick-create-portal)
 
 ## 2. Allow access from your computer
@@ -17,7 +17,7 @@ On the VM's **Networking → Network settings** page, add two inbound TCP rules.
 | Port | Purpose |
 | --- | --- |
 | 22 | SSH setup and troubleshooting |
-| 8080 | Verify the deployed website in Session 05 |
+| 8080 | Verify the deployed website in Lab 05 |
 
 Copy the VM's public IP from **Overview**. From the outer `epi-devops-day` folder on your computer, run the following command and replace `VM_PUBLIC_IP` with that address.
 
@@ -47,4 +47,4 @@ docker ps
 docker run --rm hello-world
 ```
 
-When both commands succeed, keep the VM running and continue to [Session 05](../session5/Readme.md).
+When both commands succeed, keep the VM running and continue to [Lab 05](../Lab5/Readme.md).

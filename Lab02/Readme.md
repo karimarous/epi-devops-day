@@ -1,4 +1,4 @@
-# Session 02 — Build and test a Docker image
+# Lab 02 — Build and test a Docker image
 
 Start Docker Desktop in Linux container mode. In your terminal, open the cloned `epi-devops-day-app` folder that contains `package.json` and `package-lock.json`. Run the Docker commands below from that folder.
 
