@@ -21,7 +21,6 @@ Compose uses the local Lab 02 image. If the image is missing on this machine, bu
 ## 2. Start and test the deployment
 
 ```bash
-docker compose config --quiet
 docker compose up -d
 docker compose ps
 ```
