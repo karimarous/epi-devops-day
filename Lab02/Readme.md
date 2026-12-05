@@ -6,7 +6,7 @@ In VS Code `Terminal` ensure that you're in `epi-devops-day-project` folder. Run
 
 ## 2. Create the Dockerfile
 
-Create a file named `Dockerfile` beside `package.json`. The first stage uses Node.js to build the static Astro site. The second stage copies the generated `dist/` files into Nginx, which serves the site on port 80.
+Create a file named `Dockerfile` in the `root` directory. The first stage uses Node.js to build the static Astro site. The second stage copies the generated `dist/` files into Nginx, which serves the site on port 80.
 
 ```dockerfile
 FROM node:24-bookworm-slim AS build
@@ -20,8 +20,6 @@ FROM nginx:stable-alpine
 COPY --from=build /app/dist/ /usr/share/nginx/html/
 EXPOSE 80
 ```
-
-Copy the application files before running `npm ci` because the project's `postinstall` script uses files under `src/`.
 
 Create a `.dockerignore` file beside the Dockerfile to exclude local dependencies, generated output, Git metadata, and environment files from the build context.
 
